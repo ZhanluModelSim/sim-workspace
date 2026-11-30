@@ -1,6 +1,6 @@
 # 独立分支与 PR 交付规则
 
-适用于管理仓及四个业务仓的代码、配置、文档和紧急修复。当前由协作约定约束，不等于已启用 GitHub 服务端分支保护。
+适用于管理仓及五个业务仓的代码、配置、文档和紧急修复。当前由协作约定约束，不等于已启用 GitHub 服务端分支保护。
 
 ## 约定集成分支
 
@@ -11,6 +11,7 @@
 | inference-models-simulator | `main` |
 | operator-performance-models | `main` |
 | torchtitan-npu-simulator | `feat/npu-simulator` |
+| sim-portal | `main` |
 
 所有仓库的 `main`、`master`、远端默认分支和表中约定集成分支均禁止直接推送。
 训练仓暂不配置服务端保护，但同样遵守此协作约束。新增或迁移集成分支须经用户明确确认并更新本表，不能依据当前 checkout 或过期的 origin/HEAD 推断。
