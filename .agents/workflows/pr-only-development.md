@@ -11,6 +11,7 @@
 | inference-models-simulator | `main` |
 | operator-performance-models | `main` |
 | torchtitan-npu-simulator | `feat/npu-simulator` |
+| training-dsl | `main` |
 | sim-portal | `main` |
 
 所有仓库的 `main`、`master`、远端默认分支和表中约定集成分支均禁止直接推送。

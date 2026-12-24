@@ -4,7 +4,7 @@
 
 ## 获取源码
 
-使用具备组织仓库权限的 GitHub SSH 身份。下面获取有远端的工作区仓库；单仓任务可以只克隆目标仓及其实际依赖，Portal 不是 CLI 仿真的前提。
+使用具备组织仓库权限的 GitHub SSH 身份。单仓任务可以只克隆目标仓及其实际依赖。使用 CLI 仿真时可以跳过 Portal，训练时按所选负载来源获取 TorchTitan 或 DSL。
 
 ```bash
 git clone git@github.com:ZhanluModelSim/sim-workspace.git SimWorkspace
@@ -12,6 +12,7 @@ cd SimWorkspace
 git clone git@github.com:ZhanluModelSim/sim-platform.git sim-platform
 git clone git@github.com:ZhanluModelSim/operator-performance-models.git operator-performance-models
 git clone git@github.com:ZhanluModelSim/torchtitan-npu-simulator.git torchtitan-npu-simulator
+git clone git@github.com:ZhanluModelSim/training-dsl.git training-dsl
 git clone git@github.com:ZhanluModelSim/inference-models-simulator.git inference-models-simulator
 git clone git@github.com:ZhanluModelSim/sim-portal.git sim-portal
 ```
@@ -28,11 +29,10 @@ git clone git@github.com:ZhanluModelSim/sim-portal.git sim-portal
 | --- | --- |
 | 平台配置、执行、结果或集成 | [sim-platform](https://github.com/ZhanluModelSim/sim-platform) · [平台 README](../sim-platform/README.md) → [开发与验证](../sim-platform/docs/development/development-status.md) |
 | 训练模型、捕获或静态内存 | [torchtitan-npu-simulator](https://github.com/ZhanluModelSim/torchtitan-npu-simulator) · [Simulator README](../torchtitan-npu-simulator/experiments/simulator/README.md) → [环境与开发导航](../torchtitan-npu-simulator/experiments/simulator/docs/developer-guide.md) |
+| 符号训练负载与模型块 | [training-dsl](https://github.com/ZhanluModelSim/training-dsl) · [DSL README](../training-dsl/README.md) → [平台训练入口](../sim-platform/docs/usage/training-task-entrypoint.md) |
 | 推理模型与调用计划 | [inference-models-simulator](https://github.com/ZhanluModelSim/inference-models-simulator) · [推理 README](../inference-models-simulator/README.md) |
 | 算子语义与性能模型 | [operator-performance-models](https://github.com/ZhanluModelSim/operator-performance-models) · [算子 README](../operator-performance-models/README.md) |
 | Web/MCP、队列与 Worker | [sim-portal](https://github.com/ZhanluModelSim/sim-portal) · [Portal README](../sim-portal/README.md) |
-
-本地另有可选仓 [training-dsl](../training-dsl/README.md)，用于脱离框架构造符号训练负载，可通过[平台训练入口](../sim-platform/docs/usage/training-task-entrypoint.md)选择。该仓尚无远端，以上克隆命令和发布镜像均不包含它。
 
 表中仓库入口可在线浏览；开发专题的相对路径用于已克隆的工作区。进入目标仓先读适用 AGENTS.md，再按任务读取相关专题，不默认阅读所有仓库或全部架构文档。
 

@@ -21,7 +21,7 @@
 | --- | --- |
 | `sim-platform/` | 配置与硬件、负载适配和公共图、预测调用/缓存、L1/L2、修正、指标和导出、集成验证 |
 | `torchtitan-npu-simulator/` | 训练模型与框架适配、捕获/预热、训练专属图处理、卸载依赖和静态内存 |
-| `training-dsl/`（本地实验仓，可选） | 无框架的符号训练图、可复用模型块、并行与卸载依赖、静态内存，见[开发入口](training-dsl/README.md) |
+| `training-dsl/`（可选） | 无框架的符号训练图、可复用模型块、并行与卸载依赖、静态内存，见[开发入口](training-dsl/README.md) |
 | `inference-models-simulator/` | 推理模型与框架适配、捕获、调用计划及状态语义、内存交付 |
 | `operator-performance-models/` | 特征语义 adaptor、独立模型注册、性能公式、后端协议及预测明细 |
 | `sim-portal/` | 用户入口与远程任务服务：账号、草稿、排队、整任务分发、Worker 生命周期、产物与展示 |

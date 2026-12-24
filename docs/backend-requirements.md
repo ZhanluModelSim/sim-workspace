@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 用户入口与任务服务 | sim-portal | 账号、草稿、排队、整任务分发、Worker 生命周期与产物展示；不参与仿真计算，见[Portal 架构](../sim-portal/docs/architecture.md) |
 | 训练负载 | torchtitan-npu-simulator | 模型、框架适配、预热/捕获、FSDP 通信视图、卸载计划和静态显存；见[训练架构](../torchtitan-npu-simulator/experiments/simulator/docs/architecture.md) |
-| 符号训练负载（本地可选） | training-dsl | 组合模型块并构造训练图、通信与静态内存，见[设计说明](../training-dsl/docs/design.md)。与 TorchTitan 共用平台[训练入口](../sim-platform/docs/usage/training-task-entrypoint.md)、批量调度、公共快照、预测、DES 和统计导出 |
+| 符号训练负载（可选） | training-dsl | 组合模型块并构造训练图、通信与静态内存，见[设计说明](../training-dsl/docs/design.md)。与 TorchTitan 共用平台[训练入口](../sim-platform/docs/usage/training-task-entrypoint.md)、批量调度、公共快照、预测、DES 和统计导出 |
 | 推理负载 | inference-models-simulator | 模型表达、输入/状态、图调用计划、捕获及内存；已接平台独立入口，见[运行指南](../inference-models-simulator/docs/usage/运行指南.md)和[平台推理入口](../sim-platform/docs/usage/inference-task-entrypoint.md) |
 | 公共适配 | sim-platform | 归一负载、来源和静态内存，校验依赖及语义，不重新实现模型；见[公共负载结构](../sim-platform/docs/design/training-api-and-l1-schema.md) |
 | 算子预测 | operator-performance-models | 语义解析、模型注册、公式、预测明细与后端协议；见[预测设计](../operator-performance-models/docs/roofline-design.md) |
