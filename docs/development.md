@@ -32,7 +32,7 @@ git clone git@github.com:ZhanluModelSim/sim-portal.git sim-portal
 | 算子语义与性能模型 | [operator-performance-models](https://github.com/ZhanluModelSim/operator-performance-models) · [算子 README](../operator-performance-models/README.md) |
 | Web/MCP、队列与 Worker | [sim-portal](https://github.com/ZhanluModelSim/sim-portal) · [Portal README](../sim-portal/README.md) |
 
-本地另有可选实验仓 [training-dsl](../training-dsl/README.md)，用于脱离框架构造符号训练负载。该仓尚无远端，以上克隆命令和发布镜像均不包含它。
+本地另有可选仓 [training-dsl](../training-dsl/README.md)，用于脱离框架构造符号训练负载，可通过[平台训练入口](../sim-platform/docs/usage/training-task-entrypoint.md)选择。该仓尚无远端，以上克隆命令和发布镜像均不包含它。
 
 表中仓库入口可在线浏览；开发专题的相对路径用于已克隆的工作区。进入目标仓先读适用 AGENTS.md，再按任务读取相关专题，不默认阅读所有仓库或全部架构文档。
 
