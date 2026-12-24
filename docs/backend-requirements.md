@@ -8,7 +8,8 @@
 | --- | --- | --- |
 | 用户入口与任务服务 | sim-portal | 账号、草稿、排队、整任务分发、Worker 生命周期与产物展示；不参与仿真计算，见[Portal 架构](../sim-portal/docs/architecture.md) |
 | 训练负载 | torchtitan-npu-simulator | 模型、框架适配、预热/捕获、FSDP 通信视图、卸载计划和静态显存；见[训练架构](../torchtitan-npu-simulator/experiments/simulator/docs/architecture.md) |
-| 推理负载 | inference-models-simulator | 模型表达、输入/状态、图调用计划、捕获及内存；已接平台独立入口，见[运行指南](../inference-models-simulator/docs/模型仿真运行指南.md)和[平台推理入口](../sim-platform/docs/usage/inference-task-entrypoint.md) |
+| 符号训练负载（可选） | training-dsl | 组合模型块并构造训练图、通信与静态内存，见[设计说明](../training-dsl/docs/design.md)。与 TorchTitan 共用平台[训练入口](../sim-platform/docs/usage/training-task-entrypoint.md)、批量调度、公共快照、预测、DES 和统计导出 |
+| 推理负载 | inference-models-simulator | 模型表达、输入/状态、图调用计划、捕获及内存；已接平台独立入口，见[运行指南](../inference-models-simulator/docs/usage/运行指南.md)和[平台推理入口](../sim-platform/docs/usage/inference-task-entrypoint.md) |
 | 公共适配 | sim-platform | 归一负载、来源和静态内存，校验依赖及语义，不重新实现模型；见[公共负载结构](../sim-platform/docs/design/training-api-and-l1-schema.md) |
 | 算子预测 | operator-performance-models | 语义解析、模型注册、公式、预测明细与后端协议；见[预测设计](../operator-performance-models/docs/roofline-design.md) |
 | 硬件与执行 | sim-platform | 用户硬件配置、调用/缓存、执行资源、L1、L2、修正和时延汇总；见[平台架构](../sim-platform/docs/architecture.md) |
@@ -34,7 +35,7 @@ SIMPortal 位于仿真链路外侧，不参与计算：它管身份、草稿、�
 
 默认算法假设、内部计算精度、等效操作计数、固定开销及校验归算子仓。平台按名称调用通用后端工厂或注入 Backend，不管理模型专属配置字段；替换为查表等后端不应修改平台任务 schema。有效版本和配置由后端声明，平台只用作缓存身份，不解释算法参数。默认模型假设与设备标定须明确区分。
 
-芯片/拓扑的用户配置归平台，算子仓消费窄能力接口，不读取平台目录、不反向依赖平台。局部硬件预测覆盖不自动表示异构部署调度。当前已有 chip、topology 加载及通信 V1 单算子接入；跨算子通信争用及设备标定不因此视为完成，见[硬件入口](../sim-platform/hardware/README.md)和[通信接入](../sim-platform/docs/communication-v1-implementation.md)。
+芯片/拓扑的用户配置归平台，算子仓消费窄能力接口，不读取平台目录、不反向依赖平台。局部硬件预测覆盖不自动表示异构部署调度。当前已有 chip、topology 加载及通信 V1 单算子接入；跨算子通信争用及设备标定不因此视为完成，见[硬件入口](../sim-platform/hardware/README.md)和[通信接入](../sim-platform/docs/design/communication-modeling.md)。
 
 平台缓存原始预测，键覆盖语义、硬件、模型版本和有效配置；执行修正不污染缓存。miss/fail 在平台明确记录后以零耗时继续，保留依赖和覆盖状态；配置/路由/图错误仍失败。完整策略和指标覆盖定义见[预测容错](../sim-platform/docs/design/prediction-tolerance.md)，不在管理仓维护异常类或缓存字段清单。
 

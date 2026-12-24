@@ -1,6 +1,7 @@
 # Independently managed sibling repositories; never add them as gitlinks.
 /sim-platform/
 /torchtitan-npu-simulator/
+/training-dsl/
 /inference-models-simulator/
 /operator-performance-models/
 /sim-portal/
